@@ -16,7 +16,7 @@
 | **Your plan, kept.** Set your target mix once. AWLPilot shows the drift and the exact buy/sell list, and with Pro places the orders (one click or automatically). | ![Drift and the buy/sell list (demo data)](images/demo/awl-rebalance.png) |
 | **Your real return.** The IRR chart counts deposits and withdrawals as money moved, not as gains or losses, so you can see whether the plan works. | ![IRR over time (demo data)](images/demo/awl-irr.png) |
 | **Your data stays home.** It runs on your own computer; Schwab keys and account data never leave it. One click hides every amount on screen. | ![Every amount hidden (demo data)](images/demo/awl-privacy.png) |
-| **Hands-off connection.** Schwab's 7-day login is renewed for you; you are told when Schwab needs you (MFA is never bypassed). | ![Dashboard (demo data)](images/demo/awl-dashboard.png) |
+| **Dashboard.** Your account at a glance. | ![Dashboard (demo data)](images/demo/awl-dashboard.png) |
 
 Watch the [25-second tour](https://www.alpha-wealth-lab.com/#demo). All images and the video use demo data.
 
@@ -32,7 +32,7 @@ Every path starts with the one step only you can do: an approved [Schwab develop
 
 ## Why it exists
 
-Schwab only auto-rebalances inside *Intelligent Portfolios*, with Schwab's funds and a forced cash allocation. If you hold your own ETFs in a normal account, rebalancing means doing the arithmetic and placing the trades yourself. Doing it with scripts through Schwab's API breaks every 7 days, when the refresh token expires.
+Schwab only auto-rebalances inside *Intelligent Portfolios*, with Schwab's funds and a forced cash allocation. If you hold your own ETFs in a normal account, rebalancing means doing the arithmetic and placing the trades yourself.
 
 AWLPilot closes that gap: **your own mix, your own account, rebalanced automatically.**
 
@@ -42,7 +42,6 @@ AWLPilot closes that gap: **your own mix, your own account, rebalanced automatic
 |---|---|
 | **Rebalance by your rules** | Set target weights; see current drift and the exact trade list; run it manually, or let it run automatically (Pro). Safety guardrails block automatic runs while orders are in flight. |
 | **Scheduled check (optional, off by default)** | When and how to rebalance is your strategy, so AWLPilot does nothing on its own unless you turn this on. Turned on, it checks your saved trigger once each weekday at 10:30–11:30 ET: in automatic mode with Pro it places the orders, otherwise it emails you the trade list. Turn on: add `"Rebalance": { "Schedule": { "Enabled": true } }` to `config/appsettings.user.json` and restart. |
-| **Stays connected** | Handles Schwab's 30-minute access token and 7-day refresh token for you, including automatic re-login. If Schwab asks for MFA it stops and tells you; MFA is never bypassed. |
 | **Local first** | Runs on your own PC or server. Credentials, tokens, trades and logs stay on your machine. Sensitive amounts are masked by default. |
 | **Works with your AI agent** | Optional read-only MCP server so Claude Code, Cursor and others can read your account and rebalance suggestions. It has no tool that places or cancels orders. See [MCP.md](MCP.md). |
 | **Also a developer API** | Accounts, positions, quotes, option chains, price history and order history over a local REST API with Swagger. |
@@ -142,7 +141,7 @@ version folder** and point it at the old folder.
 | **计划被执行到位。** 设一次目标比例，AWLPilot 显示偏离和精确的买卖清单；有 Pro 时替你下单（一键或自动）。 | ![偏离和买卖清单（演示数据）](images/demo/awl-rebalance.png) |
 | **看清真实收益。** IRR 曲线把入金、出金当作资金进出，不算盈亏，让你看清策略到底有没有用。 | ![IRR 曲线（演示数据）](images/demo/awl-irr.png) |
 | **数据留在家里。** 跑在你自己的电脑上，嘉信 Key 和账户数据不出这台电脑；一键隐藏屏幕上所有金额。 | ![金额全部隐藏（演示数据）](images/demo/awl-privacy.png) |
-| **连接不用操心。** 嘉信 7 天一次的登录自动续上；需要你本人时会提醒你（绝不绕过 MFA）。 | ![仪表盘（演示数据）](images/demo/awl-dashboard.png) |
+| **仪表盘。** 账户情况一眼看清。 | ![仪表盘（演示数据）](images/demo/awl-dashboard.png) |
 
 看 [25 秒演示视频](https://www.alpha-wealth-lab.com/#demo)。所有截图和视频都是演示数据。
 
@@ -165,7 +164,7 @@ version folder** and point it at the old folder.
 
 ## 为什么做它
 
-嘉信只在 *Intelligent Portfolios* 里自动再平衡，而且用它选的基金、强制留现金。你在普通账户里持有自己的 ETF，就只能自己算、自己下单；用脚本调 Schwab API，每 7 天 refresh token 一过期就断。AWLPilot 补的就是这个空档：**你自己的组合、你自己的账户，自动再平衡。**
+嘉信只在 *Intelligent Portfolios* 里自动再平衡，而且用它选的基金、强制留现金。你在普通账户里持有自己的 ETF，就只能自己算、自己下单；AWLPilot 补的就是这个空档：**你自己的组合、你自己的账户，自动再平衡。**
 
 ## 能做什么
 
@@ -173,7 +172,6 @@ version folder** and point it at the old folder.
 |---|---|
 | **按你的规则再平衡** | 设目标权重；看到当前偏离和要下的每一笔单；手动执行，或（Pro）自动执行。有订单在途时，安全护栏会拦住自动执行。 |
 | **定时检查（可选，默认关闭）** | 何时、如何再平衡是你自己的策略，没打开时 AWLPilot 不会自己做任何事。打开后，每个工作日美东 10:30–11:30 按你保存的触发条件检查一次：自动模式 + Pro 直接下单，否则把动作单发到你的邮箱。打开方法：在 `config/appsettings.user.json` 里加 `"Rebalance": { "Schedule": { "Enabled": true } }`，然后重启。 |
-| **一直保持连接** | 自动处理 Schwab 30 分钟的 access token 和 7 天的 refresh token，包括自动重新登录。遇到 MFA 会停下来提醒你，不会绕过。 |
 | **数据留在本机** | 跑在你自己的电脑或服务器上。凭据、Token、交易和日志都在本机，敏感金额默认遮盖。 |
 | **配合你的 AI Agent** | 可选的只读 MCP 服务，Claude Code、Cursor 等可读取账户和再平衡建议；没有任何下单或撤单工具。见 [MCP.md](MCP.md)。 |
 | **也是开发者 API** | 本地 REST API（带 Swagger）：账户、持仓、行情、期权链、历史行情、订单历史。 |
