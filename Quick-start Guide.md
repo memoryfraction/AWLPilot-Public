@@ -64,11 +64,9 @@ Keep that exact file name: the built-in updater replaces it in place. No separat
 ### 3. Connect Schwab
 
 1. On `/settings`, type your Schwab **App Key**, **App Secret** and **Account Number** into the app.
-   Optionally save your Schwab login so AWLPilot can sign in again by itself every 7 days.
 2. Go to `/signin`, log in at Schwab and approve. You come back to the dashboard.
 
-Schwab's login lasts 7 days. With the login saved, AWLPilot renews it on its own; otherwise a banner asks you to
-sign in again. If Schwab asks for a phone code (MFA), AWLPilot stops and tells you. It never bypasses MFA.
+When your Schwab login expires, a banner asks you to sign in again.
 
 ### 4. Set your target and see the gap
 
@@ -162,10 +160,10 @@ chmod +x ~/Applications/Quant.Infra.Net.Pro.AppImage
 
 ### 3. 连接嘉信
 
-1. 在 `/settings` 把嘉信 **App Key**、**App Secret** 和**账号**填进软件。也可以保存嘉信登录信息，让 AWLPilot 每 7 天自动重新登录。
+1. 在 `/settings` 把嘉信 **App Key**、**App Secret** 和**账号**填进软件。
 2. 打开 `/signin`，在嘉信页面登录并授权，然后会回到仪表盘。
 
-嘉信登录有效期 7 天。保存了登录信息时 AWLPilot 自动续上，否则页面顶部会提醒你重新登录。嘉信要求手机验证码（MFA）时，AWLPilot 会停下并提醒你，绝不绕过。
+嘉信登录过期后，页面顶部会提醒你重新登录。
 
 ### 4. 设目标，看差距
 

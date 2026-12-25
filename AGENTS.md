@@ -54,8 +54,7 @@ Only download from the GitHub releases page above; never from mirrors.
 2. License: `/start` → enter email → **Verify Email** → open the link in the inbox → back on `/start` click
    Verify Email again → start the **free Pro trial** (the app shows its length), or enter an existing key + email in `/settings`.
    An existing license is never revealed by email lookup.
-3. `/settings`: the user enters Schwab **App Key**, **App Secret** and **Account Number** (and optionally the
-   Schwab login for unattended re-authorization). The Schwab app's callback URL in the developer portal must be
+3. `/settings`: the user enters Schwab **App Key**, **App Secret** and **Account Number**. The Schwab app's callback URL in the developer portal must be
    exactly the app's `Urls` value, by default `https://127.0.0.1:8443/`.
 4. Authorize Schwab: `/signin` → log in at Schwab → approve → you return to the dashboard. See `schwab-auth`.
 5. `/dashboard` shows account, positions, quotes and orders.
@@ -181,7 +180,7 @@ curl -fsSL https://api.github.com/repos/memoryfraction/AWLPilot-Public/releases/
 1. 打开 `https://127.0.0.1:8443/`，接受 EULA。
 2. License：`/start` → 输入邮箱 → **Verify Email** → 打开邮件中的链接 → 回到 `/start` 再点一次 Verify Email →
    开始 **Pro 免费试用**（时长以应用显示为准），或在 `/settings` 输入已有的 Key + 邮箱。已有 License 不会通过邮箱查询泄露。
-3. `/settings`：用户填写 Schwab **App Key**、**App Secret**、**Account Number**（可选填 Schwab 登录信息以便无人值守重新授权）。
+3. `/settings`：用户填写 Schwab **App Key**、**App Secret**、**Account Number**。
    开发者门户里 Schwab 应用的回调地址必须与应用的 `Urls` 完全一致，默认 `https://127.0.0.1:8443/`。
 4. 授权 Schwab：`/signin` → 在 Schwab 登录 → 同意 → 自动回到仪表盘。见 `schwab-auth`。
 5. `/dashboard` 显示账户、持仓、报价与订单。
